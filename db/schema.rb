@@ -11,13 +11,10 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
-
   create_table "cart_items", force: :cascade do |t|
-    t.bigint "cart_id", null: false
+    t.integer "cart_id", null: false
     t.datetime "created_at", null: false
-    t.bigint "dish_id", null: false
+    t.integer "dish_id", null: false
     t.integer "quantity"
     t.datetime "updated_at", null: false
     t.index ["cart_id"], name: "index_cart_items_on_cart_id"
@@ -26,7 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
 
   create_table "carts", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "customer_id", null: false
+    t.integer "customer_id", null: false
     t.datetime "updated_at", null: false
     t.index ["customer_id"], name: "index_carts_on_customer_id"
   end
@@ -36,7 +33,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
     t.text "description"
     t.string "name"
     t.decimal "price"
-    t.bigint "restaurant_id", null: false
+    t.integer "restaurant_id", null: false
     t.datetime "updated_at", null: false
     t.index ["restaurant_id"], name: "index_dishes_on_restaurant_id"
   end
@@ -45,7 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
     t.datetime "created_at", null: false
     t.text "description"
     t.string "name"
-    t.bigint "owner_id", null: false
+    t.integer "owner_id", null: false
     t.decimal "rating", precision: 3, scale: 2, default: "3.0"
     t.datetime "updated_at", null: false
     t.index ["owner_id"], name: "index_restaurants_on_owner_id"

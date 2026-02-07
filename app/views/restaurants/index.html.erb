@@ -1,5 +1,9 @@
 <div>
-	<h1>All Restaurants of <%= @owner.name %> </h1>
+	<div style="text-align: right;">
+  <%= button_to "Logout", logout_path, method: :delete, data: { turbo_confirm: "Are you sure you want to logout?" } %>
+</div>
+
+	<h1>All Restaurants of <%= current_user.name %> </h1>
 	<% if @restaurants.present? %>
 	<table border="5px" cellpadding="5px" cellspacing="5px">
 		<th>Name</th>

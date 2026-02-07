@@ -3,36 +3,46 @@ Rails.application.routes.draw do
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
-  
-  get '/home', to: 'signup#index'
-  get '/home/owner', to: 'signup#new_owner'
-  get '/home/customer', to: 'signup#new_customer'
-  post '/home', to: 'signup#create'
-  get '/login', to: 'signup#login'
-  post '/login', to: 'signup#login_customer'
+
+  get "/home", to: "signup#index"
+  get "/home/owner", to: "signup#new_owner"
+  get "/home/customer", to: "signup#new_customer"
+  post "/home", to: "signup#create"
+
+  get "/login",  to: "sessions#new"
+ post   "/login",  to: "sessions#create"
+ delete "/logout", to: "sessions#destroy", as: :logout
+
   resources :restaurants do
-    resources :dishes do 
+    resources :dishes do
      collection do
-      get 'search'
+      get "search"
      end
     end
   end
 
+  namespace :customers do
+  get "dashboard", to: "dashboard#index"
+  get "dashboard/:id/dishes", to: "dashboard#show"
+end
 
-  resources :customers do
-    get "/dishes", on: :member,  to: 'customers#dishes'
-    put "/add/:dish_id" , on: :member, to: 'customers#add'
-  end
-
-  # get '/customer', to: 'customers#index'
-  # get "/dishes", to: 'customers#dishes'
-  # put '/add/:dish_id', to: 'customers#add_to_carts'
-
-  resources :carts
+resource :cart, only: [ :show ] do
+  post "add/:dish_id", to: "carts#add", as: :add
+  delete "remove/:dish_id", to: "carts#remove", as: :remove
+end
 
 
 
-  
+
+
+ root "signup#index"
+
+
+
+
+
+
+
 
 
 
