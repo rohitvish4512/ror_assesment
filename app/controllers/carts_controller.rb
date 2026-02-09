@@ -15,5 +15,29 @@ class CartsController < ApplicationController
     cart_item.save
   end
   redirect_to customers_path(params[:restaurant_id])
-end
+ end
+
+ def increase
+  item = CartItem.find(params[:id])
+  item.quantity += 1
+  item.save
+    redirect_to cart_path
+ end
+
+ def decrease
+  item = CartItem.find(params[:id])
+  if item.quantity > 1
+    item.quantity -= 1
+    item.save
+  else
+    item.destroy
+  end
+  redirect_to cart_path
+ end
+
+ def remove
+  item = CartItem.find(params[:item_id])
+  item.destroy
+  redirect_to cart_path
+ end
 end

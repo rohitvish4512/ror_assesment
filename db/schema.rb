@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_08_053832) do
   create_table "cart_items", force: :cascade do |t|
     t.integer "cart_id", null: false
     t.datetime "created_at", null: false
@@ -38,6 +38,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
     t.index ["restaurant_id"], name: "index_dishes_on_restaurant_id"
   end
 
+  create_table "order_items", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "dish_id", null: false
+    t.integer "order_id", null: false
+    t.integer "price"
+    t.integer "quantity"
+    t.datetime "updated_at", null: false
+    t.index ["dish_id"], name: "index_order_items_on_dish_id"
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "customer_id", null: false
+    t.integer "restaurant_id", null: false
+    t.integer "status"
+    t.integer "total_amount"
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["restaurant_id"], name: "index_orders_on_restaurant_id"
+  end
+
   create_table "restaurants", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
@@ -61,5 +83,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_06_050002) do
   add_foreign_key "cart_items", "dishes"
   add_foreign_key "carts", "users", column: "customer_id"
   add_foreign_key "dishes", "restaurants"
+  add_foreign_key "order_items", "dishes"
+  add_foreign_key "order_items", "orders"
+  add_foreign_key "orders", "restaurants"
+  add_foreign_key "orders", "users", column: "customer_id"
   add_foreign_key "restaurants", "users", column: "owner_id"
 end

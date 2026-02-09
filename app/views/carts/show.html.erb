@@ -19,14 +19,27 @@
       <tr>
         <td><%= item.dish.name %></td>
         <td>₹ <%= item.dish.price %></td>
-        <td><%= item.quantity %></td>
+       <td>
+  <%= button_to "-", 
+        decrease_cart_path(item), 
+        method: :patch, 
+        form: { style: "display:inline" } %>
+
+  <strong><%= item.quantity %></strong>
+
+  <%= button_to "+", 
+        increase_cart_path(item), 
+        method: :patch, 
+        form: { style: "display:inline" } %>
+</td>
+
         <td>₹ <%= total %></td>
         <td>
-          <%# <%= button_to "Remove",
-                cart_item_path(item),
+          <%= button_to "Remove",
+               remove_cart_path(item.id),
                 method: :delete,
                 data: { turbo_confirm: "Remove this item?" } %>
-        </td> %>
+        </td>
       </tr>
     <% end %>
 
@@ -38,12 +51,11 @@
 
   <br>
 
-  <%# <%= button_to "Place Order",
-        <%# orders_path, %>
-        <%# method: :post, %>
-        <%# class: "btn btn-success" %> %> %>
+  <%= button_to "Place Order",
+         orders_path, 
+         method: :post  %> 
 
 <% else %>
   <h3>Your cart is empty 😕</h3>
-  <%= link_to "Browse Restaurants", customers_path %>
+  <%= link_to "Browse Restaurants", customers_dashboard_path %>
 <% end %>

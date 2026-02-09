@@ -19,7 +19,12 @@ Rails.application.routes.draw do
       get "search"
      end
     end
+      resources :orders, only: [ :index, :show ],   controller: "restaurant_orders" do
+    member do
+      patch :update_status
+    end
   end
+end
 
   namespace :customers do
   get "dashboard", to: "dashboard#index"
@@ -28,7 +33,15 @@ end
 
 resource :cart, only: [ :show ] do
   post "add/:dish_id", to: "carts#add", as: :add
-  delete "remove/:dish_id", to: "carts#remove", as: :remove
+  patch "increase/:id", to: "carts#increase", as: :increase
+  patch "decrease/:id", to: "carts#decrease", as: :decrease
+  delete "remove/:item_id", to: "carts#remove", as: :remove
+end
+
+resources :orders, only: [ :create, :index, :show ] do
+ member do
+    patch :cancel
+  end
 end
 
 
